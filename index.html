@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kesar Bakes | Homemade Happiness</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --cream: #FFF6E9;
+    --saffron: #E8A33D;
+    --cocoa: #4A2C21;
+    --leaf: #5C8D4F;
+    --white: #ffffff;
+    --muted: #78665d;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--cocoa);
+    line-height: 1.7;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 88%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--cocoa);
+    color: white;
+    padding: 13px 27px;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: var(--leaf);
+    transform: translateY(-3px);
+}
+
+/* TOP BAR */
+
+.topbar {
+    background: var(--cocoa);
+    color: white;
+    text-align: center;
+    padding: 9px;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+/* NAVIGATION */
+
+header {
+    background: var(--cream);
+    padding: 18px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #eadbc8;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    font-weight: bold;
+    color: var(--cocoa);
+}
+
+.logo span {
+    color: var(--saffron);
+}
+
+nav {
+    display: flex;
+    gap: 27px;
+    align-items: center;
+}
+
+nav a {
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--leaf);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 590px;
+    display: flex;
+    align-items: center;
+    background:
+    linear-gradient(90deg, rgba(40,24,17,0.82), rgba(40,24,17,0.15)),
+    url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1800&q=80')
+    center/cover no-repeat;
+    color: white;
+}
+
+.hero-content {
+    max-width: 620px;
+    padding: 80px 0;
+}
+
+.hero-tag {
+    color: #ffd28b;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(43px, 6vw, 72px);
+    line-height: 1.15;
+    margin: 20px 0;
+}
+
+.hero p {
+    font-size: 17px;
+    max-width: 490px;
+    margin-bottom: 30px;
+    color: #f8eee4;
+}
+
+.hero .btn {
+    background: var(--saffron);
+    color: var(--cocoa);
+}
+
+/* COMMON SECTION */
+
+section {
+    padding: 85px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading small {
+    color: var(--leaf);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.section-heading h2 {
+    font-size: clamp(30px, 4vw, 43px);
+    margin: 10px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* MENU */
+
+.menu-section {
+    background: var(--cream);
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.menu-card {
+    background: white;
+    border-radius: 9px;
+    overflow: hidden;
+    transition: 0.3s;
+    border: 1px solid #f0e5d8;
+}
+
+.menu-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px #4a2c2115;
+}
+
+.menu-card img {
+    width: 100%;
+    height: 205px;
+    object-fit: cover;
+}
+
+.menu-info {
+    padding: 19px;
+}
+
+.category {
+    color: var(--leaf);
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.menu-info h3 {
+    font-size: 19px;
+    margin: 7px 0;
+}
+
+.menu-info p {
+    font-size: 13px;
+    color: var(--muted);
+    min-height: 44px;
+}
+
+.price {
+    display: block;
+    color: #a56822;
+    font-size: 17px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+/* OFFER */
+
+.offer {
+    background: var(--saffron);
+    padding: 55px 0;
+    text-align: center;
+}
+
+.offer-content {
+    max-width: 700px;
+    margin: auto;
+}
+
+.offer small {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.offer h2 {
+    font-size: 42px;
+    margin: 12px 0;
+}
+
+.offer p {
+    margin-bottom: 20px;
+}
+
+.coupon {
+    display: inline-block;
+    background: white;
+    padding: 10px 22px;
+    border: 2px dashed var(--cocoa);
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.offer .btn {
+    background: var(--cocoa);
+    display: block;
+    width: fit-content;
+    margin: auto;
+}
+
+/* ABOUT */
+
+.about {
+    background: white;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.about-image img {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.about-content small {
+    color: var(--leaf);
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.about-content h2 {
+    font-size: 42px;
+    line-height: 1.2;
+    margin: 15px 0 20px;
+}
+
+.about-content p {
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.features {
+    margin: 25px 0;
+}
+
+.features p {
+    color: var(--cocoa);
+    font-weight: 600;
+    margin: 10px 0;
+}
+
+/* WHY CHOOSE US */
+
+.why-us {
+    background: var(--cream);
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.why-card {
+    background: white;
+    padding: 28px 20px;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid #eee0cf;
+    transition: 0.3s;
+}
+
+.why-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px #4a2c2115;
+}
+
+.why-card .why-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.why-card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.why-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* BUSINESS DETAILS */
+
+.details {
+    background: #f5eadb;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.detail-card {
+    background: white;
+    text-align: center;
+    padding: 30px 20px;
+    border-radius: 8px;
+}
+
+.detail-card .icon {
+    font-size: 35px;
+}
+
+.detail-card h3 {
+    font-size: 20px;
+    margin: 12px 0;
+}
+
+.detail-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* REVIEWS */
+
+.reviews {
+    background: var(--cream);
+}
+
+.review-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.review-card {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    border: 1px solid #eee0cf;
+}
+
+.stars {
+    color: var(--saffron);
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.review-card p {
+    color: var(--muted);
+    font-size: 14px;
+    font-style: italic;
+}
+
+.review-card h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+/* CONTACT */
+
+.contact {
+    background: white;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 50px;
+    align-items: start;
+}
+
+.contact-info {
+    background: var(--cocoa);
+    color: white;
+    padding: 35px;
+    border-radius: 8px;
+}
+
+.contact-info h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.contact-info p {
+    color: #f0ded0;
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+.contact-form {
+    background: var(--cream);
+    padding: 30px;
+    border-radius: 8px;
+}
+
+.contact-form h3 {
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddcbbb;
+    border-radius: 5px;
+    background: white;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--cocoa);
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid var(--leaf);
+    outline-offset: 2px;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.contact-form .btn {
+    width: 100%;
+    font-size: 15px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #321e17;
+    color: white;
+    padding: 55px 0 20px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding-bottom: 35px;
+}
+
+.footer-brand h2 {
+    font-size: 30px;
+}
+
+.footer-brand p {
+    color: #d8c5b7;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.footer-links h3 {
+    margin-bottom: 12px;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.footer-links a {
+    display: block;
+    color: #d8c5b7;
+    font-size: 14px;
+    margin: 7px 0;
+}
+
+.footer-bottom {
+    border-top: 1px solid #674c40;
+    text-align: center;
+    padding-top: 20px;
+    color: #d8c5b7;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1000px) {
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-grid {
+        gap: 30px;
+    }
+}
+
+@media(max-width: 768px) {
+
+    .container {
+        width: 90%;
+    }
+
+    header {
+        padding: 15px 0;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav {
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 500px;
+        background-position: 60% center;
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    section {
+        padding: 65px 0;
+    }
+
+    .about-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-image img {
+        height: 320px;
+    }
+
+    .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .review-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 480px) {
+
+    .logo {
+        font-size: 25px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    .hero {
+        min-height: 440px;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .why-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-card img {
+        height: 230px;
+    }
+
+    .offer h2 {
+        font-size: 32px;
+    }
+
+    .about-content h2 {
+        font-size: 34px;
+    }
+
+    .contact-form {
+        padding: 20px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+
+<div class="topbar">
+    Freshly baked with love | Open Tuesday – Sunday, 10 AM – 8 PM
+</div>
+
+<!-- NAVIGATION -->
+
+<header>
+    <div class="container navbar">
+
+        <a href="#home" class="logo">
+            Kesar<span>.</span>Bakes
+        </a>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#menu">Our Menu</a>
+            <a href="#about">Our Story</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+    </div>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+    <div class="container">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">A little sweetness in every moment</span>
+
+            <h1>
+                Happiness is<br>
+                Homemade & Freshly Baked.
+            </h1>
+
+            <p>
+                From delightful cakes to homemade cookies,
+                every creation at Kesar Bakes is made with
+                love, care and the finest ingredients.
+            </p>
+
+            <a href="#menu" class="btn">Explore Our Menu →</a>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- MENU -->
+
+<section class="menu-section" id="menu">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <small>Made with love</small>
+            <h2>Our Signature Bakes</h2>
+            <p>Discover something delicious for every craving.</p>
+        </div>
+
+        <div class="menu-grid">
+
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=75" alt="Kesar pista celebration cake">
+                <div class="menu-info">
+                    <span class="category">Cakes</span>
+                    <h3>Kesar Pista Cake</h3>
+                    <p>A delightful cake inspired by the rich flavours of kesar and pista.</p>
+                    <span class="price">₹650 / 500 g</span>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=600&q=75" alt="Chocolate truffle cake">
+                <div class="menu-info">
+                    <span class="category">Cakes</span>
+                    <h3>Chocolate Truffle Cake</h3>
+                    <p>Rich chocolate goodness with a smooth and creamy finish.</p>
+                    <span class="price">₹600 / 500 g</span>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1557925923-cd4648e211a0?auto=format&fit=crop&w=600&q=75" alt="Custom decorated birthday cake">
+                <div class="menu-info">
+                    <span class="category">Cakes</span>
+                    <h3>Custom Birthday Cake</h3>
+                    <p>Beautifully personalised cakes for your special celebrations.</p>
+                    <span class="price">From ₹1,200 / kg</span>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=600&q=75" alt="Homemade atta jaggery cookies">
+                <div class="menu-info">
+                    <span class="category">Cookies</span>
+                    <h3>Atta Jaggery Cookies</h3>
+                    <p>Wholesome homemade cookies with the sweetness of jaggery.</p>
+                    <span class="price">₹220 / 250 g</span>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=600&q=75" alt="Freshly baked millet crackers">
+                <div class="menu-info">
+                    <span class="category">Cookies</span>
+                    <h3>Millet Crackers</h3>
+                    <p>A crunchy and delicious snack for your everyday cravings.</p>
+                    <span class="price">₹180 / 200 g</span>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=75" alt="Eggless chocolate brownies">
+                <div class="menu-info">
+                    <span class="category">Brownies</span>
+                    <h3>Eggless Brownies</h3>
+                    <p>Soft, fudgy chocolate brownies made for chocolate lovers.</p>
+                    <span class="price">₹360 / Box of 6</span>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=600&q=75" alt="Beautifully decorated cupcakes">
+                <div class="menu-info">
+                    <span class="category">Cupcakes</span>
+                    <h3>Rose Milk Cupcakes</h3>
+                    <p>Delicate rose-inspired treats with a delightful flavour.</p>
+                    <span class="price">₹320 / Box of 4</span>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=75" alt="Freshly baked homemade bread">
+                <div class="menu-info">
+                    <span class="category">Healthy Bakes</span>
+                    <h3>Whole-Wheat Banana Bread</h3>
+                    <p>A comforting homemade loaf perfect for your tea-time.</p>
+                    <span class="price">₹280 / Loaf</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- OFFER -->
+
+<section class="offer">
+
+    <div class="container offer-content">
+
+        <small>A little treat from us</small>
+
+        <h2>Your First Order Just Got Sweeter!</h2>
+
+        <p>
+            Enjoy 10% OFF on your first order.
+            Because every sweet beginning deserves a little extra love.
+        </p>
+
+        <div class="coupon">FIRSTBITE</div>
+
+        <a href="#contact" class="btn">Order Your Favourite Treat</a>
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+    <div class="container about-grid">
+
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=80" alt="Freshly prepared homemade bakery treats">
+        </div>
+
+        <div class="about-content">
+
+            <small>OUR LITTLE STORY</small>
+
+            <h2>Baked with Love, Shared with Happiness.</h2>
+
+            <p>
+                Welcome to Kesar Bakes, a home bakery from Indore
+                started in 2021 by a mother-and-daughter team.
+            </p>
+
+            <p>
+                What began as a shared love for baking has grown
+                into a little space where homemade goodness meets
+                beautiful memories.
+            </p>
+
+            <p>
+                From everyday treats to celebration cakes,
+                we put care into every creation.
+            </p>
+
+            <div class="features">
+
+                <p>✓ Everything is eggless by default</p>
+                <p>✓ Freshly prepared with care</p>
+                <p>✓ Custom cakes for special moments</p>
+                <p>✓ Made with quality ingredients</p>
+
+            </div>
+
+            <a href="#contact" class="btn">Get in Touch</a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- WHY CHOOSE US -->
+
+<section class="why-us" id="why-us">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <small>Why choose us</small>
+            <h2>A Little More Love in Every Bite</h2>
+            <p>Thoughtful baking, quality ingredients and treats made for your special moments.</p>
+        </div>
+
+        <div class="why-grid">
+
+            <div class="why-card">
+                <div class="why-icon">🥚</div>
+                <h3>Eggless Goodness</h3>
+                <p>Everything is eggless by default, unless you request otherwise.</p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">🍰</div>
+                <h3>Freshly Prepared</h3>
+                <p>Our homemade treats are prepared with care and attention to every detail.</p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">🎂</div>
+                <h3>Made for Your Moments</h3>
+                <p>Custom cakes add a personal touch to birthdays and special celebrations.</p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">🚚</div>
+                <h3>Free Local Delivery</h3>
+                <p>Get free delivery within 5 km on orders above ₹800.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- BUSINESS DETAILS -->
+
+<section class="details">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <small>Good to know</small>
+            <h2>A Little More About Us</h2>
+        </div>
+
+        <div class="details-grid">
+
+            <div class="detail-card">
+                <div class="icon">🕒</div>
+                <h3>Opening Hours</h3>
+                <p>Tuesday – Sunday</p>
+                <p>10:00 AM – 8:00 PM</p>
+                <p>Monday: Closed</p>
+            </div>
+
+            <div class="detail-card">
+                <div class="icon">🚚</div>
+                <h3>Free Delivery</h3>
+                <p>Enjoy free delivery within 5 km</p>
+                <p>On orders above ₹800.</p>
+            </div>
+
+            <div class="detail-card">
+                <div class="icon">🎂</div>
+                <h3>Custom Orders</h3>
+                <p>Custom cakes require</p>
+                <p>at least 24 hours' notice.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- REVIEWS -->
+
+<section class="reviews" id="reviews">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <small>Sweet words</small>
+            <h2>Made with Love, Loved by You</h2>
+            <p>A few lovely words from our happy customers.</p>
+        </div>
+
+        <div class="review-grid">
+
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>
+                    "The kesar pista cake was the star of my
+                    mother's birthday."
+                </p>
+                <h3>Happy Customer</h3>
+            </div>
+
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>
+                    "Cookies that taste like home, and the
+                    delivery was on time."
+                </p>
+                <h3>Happy Customer</h3>
+            </div>
+
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>
+                    "Ordered brownies for office twice in one week."
+                </p>
+                <h3>Happy Customer</h3>
+            </div>
+
+        </div>
+
+        <p style="text-align:center; font-size:11px; color:#78665d; margin-top:20px;">
+            Sample testimonials provided in the fictional business brief.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <small>Let's make something sweet</small>
+            <h2>Place Your Order Enquiry</h2>
+            <p>Have a celebration coming up? We'd love to bake for you!</p>
+        </div>
+
+        <div class="contact-grid">
+
+            <div class="contact-info">
+
+                <h2>Let's Talk Cake!</h2>
+
+                <p>
+                    Whether it's a birthday, a celebration
+                    or simply a sweet craving, tell us what
+                    you have in mind.
+                </p>
+
+                <p>📍 Indore, Madhya Pradesh</p>
+
+                <p>🕒 Tuesday – Sunday, 10 AM – 8 PM</p>
+
+                <p>🎂 Custom orders require 24 hours' notice</p>
+
+                <p>🚚 Free delivery within 5 km on orders above ₹800</p>
+
+                <p>🌿 Everything is eggless unless requested otherwise.</p>
+
+            </div>
+
+            <form class="contact-form" id="orderForm">
+
+                <h3>Send an Enquiry</h3>
+
+                <div class="form-group">
+                    <label for="customerName">Full Name *</label>
+                    <input type="text" id="customerName" name="name"
+                    placeholder="Enter your full name"
+                    minlength="2" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email"
+                    placeholder="Enter your email address" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone"
+                    placeholder="10-digit mobile number"
+                    pattern="[6-9][0-9]{9}"
+                    title="Enter a valid 10-digit Indian mobile number"
+                    required>
+                </div>
+
+                <div class="form-group">
+                    <label for="product">What Would You Like? *</label>
+
+                    <select id="product" name="product" required>
+                        <option value="">Select your favourite</option>
+                        <option>Kesar Pista Cake</option>
+                        <option>Chocolate Truffle Cake</option>
+                        <option>Custom Birthday Cake</option>
+                        <option>Atta Jaggery Cookies</option>
+                        <option>Millet Crackers</option>
+                        <option>Eggless Brownies</option>
+                        <option>Rose Milk Cupcakes</option>
+                        <option>Whole-Wheat Banana Bread</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Preferred Delivery Date *</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Order Details *</label>
+                    <textarea id="message" name="message"
+                    placeholder="Tell us about quantity, flavour, customisation or other requirements..."
+                    minlength="5" required></textarea>
+                </div>
+
+                <button type="submit" class="btn">Submit Enquiry →</button>
+
+                <p id="formMessage" role="status" aria-live="polite"
+                style="margin-top:12px; font-size:13px;"></p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+                <h2>Kesar Bakes.</h2>
+                <p>Homemade Happiness, One Bite at a Time.</p>
+                <p>Made with ❤️ in Indore.</p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Explore</h3>
+                <a href="#home">Home</a>
+                <a href="#menu">Our Menu</a>
+                <a href="#about">Our Story</a>
+                <a href="#reviews">Reviews</a>
+            </div>
+
+            <div class="footer-links">
+                <h3>Information</h3>
+                <a href="#contact">Order Enquiry</a>
+                <a href="#contact">Contact Us</a>
+                <a href="#menu">Special Treats</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Kesar Bakes. All Rights Reserved.</p>
+            <p>Freshly Baked. Always Made with Love.</p>
+        </div>
+
+    </div>
+
+</footer>
+
+<script>
+
+// Set the earliest order date to today
+
+const dateInput = document.getElementById("date");
+
+const today = new Date();
+const localDate = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
+
+dateInput.min = localDate;
+
+
+// Basic form validation and feedback
+
+const orderForm = document.getElementById("orderForm");
+
+orderForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const message = document.getElementById("formMessage");
+
+    if (!orderForm.checkValidity()) {
+        orderForm.reportValidity();
+        return;
+    }
+
+    message.textContent =
+        "Thank you! Your enquiry details are ready.";
+
+    message.style.color = "#5C8D4F";
+
+    orderForm.reset();
+
+    dateInput.min = localDate;
+
+});
+
+</script>
+
+</body>
+</html>
