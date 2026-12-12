@@ -720,6 +720,164 @@ footer {
     }
 }
 
+
+/* INTERACTIVE MENU, FILTERS AND CART */
+.menu-tools {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 0 30px;
+}
+.filter-btn {
+    border: 1px solid var(--cocoa);
+    background: transparent;
+    color: var(--cocoa);
+    padding: 9px 18px;
+    border-radius: 30px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .25s;
+}
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--cocoa);
+    color: white;
+}
+.menu-card {
+    display: flex;
+    flex-direction: column;
+}
+.menu-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+.menu-info .add-cart-btn {
+    margin-top: 16px;
+    width: 100%;
+    border: 0;
+    border-radius: 5px;
+    padding: 11px 14px;
+    background: var(--leaf);
+    color: white;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s;
+}
+.menu-info .add-cart-btn:hover {
+    background: var(--cocoa);
+}
+.cart-section {
+    margin-top: 55px;
+    padding: 30px;
+    background: white;
+    border: 1px solid #eee0cf;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px #4a2c2110;
+}
+.cart-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+.cart-heading h3 {
+    font-size: 26px;
+}
+.cart-count {
+    color: var(--leaf);
+    font-weight: 700;
+    font-size: 14px;
+}
+.cart-empty {
+    color: var(--muted);
+    padding: 18px 0;
+    text-align: center;
+}
+.cart-item {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 18px;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee0cf;
+}
+.cart-item h4 {
+    font-size: 15px;
+}
+.cart-item small {
+    color: var(--muted);
+}
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.quantity-controls button,
+.remove-item {
+    border: 1px solid #ddcbbb;
+    background: var(--cream);
+    color: var(--cocoa);
+    border-radius: 5px;
+    min-width: 30px;
+    min-height: 30px;
+    cursor: pointer;
+    font-weight: 700;
+}
+.remove-item {
+    padding: 5px 9px;
+    color: #a33b2f;
+}
+.cart-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+.cart-total {
+    font-size: 22px;
+    font-weight: 700;
+}
+.cart-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.cart-actions button {
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+}
+.cart-note {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 12px;
+}
+.form-error {
+    color: #a33b2f;
+    font-size: 13px;
+    margin-top: 10px;
+}
+@media(max-width: 600px) {
+    .cart-section { padding: 20px 15px; }
+    .cart-item {
+        grid-template-columns: 1fr auto;
+        gap: 10px;
+    }
+    .cart-item .remove-item {
+        grid-column: 2;
+        justify-self: end;
+    }
+}
+
 </style>
 </head>
 
@@ -790,88 +948,34 @@ footer {
             <p>Discover something delicious for every craving.</p>
         </div>
 
-        <div class="menu-grid">
+        <div class="menu-tools" id="menuFilters" aria-label="Filter menu by category">
+            <button class="filter-btn active" type="button" data-category="All">All Items</button>
+            <button class="filter-btn" type="button" data-category="Cakes">Cakes</button>
+            <button class="filter-btn" type="button" data-category="Cookies">Cookies</button>
+            <button class="filter-btn" type="button" data-category="Brownies">Brownies</button>
+            <button class="filter-btn" type="button" data-category="Cupcakes">Cupcakes</button>
+            <button class="filter-btn" type="button" data-category="Healthy Bakes">Healthy Bakes</button>
+        </div>
 
-            <div class="menu-card">
-                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=75" alt="Kesar pista celebration cake">
-                <div class="menu-info">
-                    <span class="category">Cakes</span>
-                    <h3>Kesar Pista Cake</h3>
-                    <p>A delightful cake inspired by the rich flavours of kesar and pista.</p>
-                    <span class="price">₹650 / 500 g</span>
+        <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
+
+        <div class="cart-section" id="cart">
+            <div class="cart-heading">
+                <h3>🛒 Your Shopping Cart</h3>
+                <span class="cart-count" id="cartCount">0 items</span>
+            </div>
+            <div id="cartItems">
+                <p class="cart-empty">Your cart is empty. Add something delicious!</p>
+            </div>
+            <div class="cart-summary">
+                <div class="cart-total">Total: <span id="cartTotal">₹0</span></div>
+                <div class="cart-actions">
+                    <button type="button" class="btn" id="useCartButton">Continue to Enquiry →</button>
+                    <button type="button" class="btn" id="clearCartButton">Clear Cart</button>
                 </div>
             </div>
-
-            <div class="menu-card">
-                <img src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=600&q=75" alt="Chocolate truffle cake">
-                <div class="menu-info">
-                    <span class="category">Cakes</span>
-                    <h3>Chocolate Truffle Cake</h3>
-                    <p>Rich chocolate goodness with a smooth and creamy finish.</p>
-                    <span class="price">₹600 / 500 g</span>
-                </div>
-            </div>
-
-            <div class="menu-card">
-                <img src="https://images.unsplash.com/photo-1557925923-cd4648e211a0?auto=format&fit=crop&w=600&q=75" alt="Custom decorated birthday cake">
-                <div class="menu-info">
-                    <span class="category">Cakes</span>
-                    <h3>Custom Birthday Cake</h3>
-                    <p>Beautifully personalised cakes for your special celebrations.</p>
-                    <span class="price">From ₹1,200 / kg</span>
-                </div>
-            </div>
-
-            <div class="menu-card">
-                <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=600&q=75" alt="Homemade atta jaggery cookies">
-                <div class="menu-info">
-                    <span class="category">Cookies</span>
-                    <h3>Atta Jaggery Cookies</h3>
-                    <p>Wholesome homemade cookies with the sweetness of jaggery.</p>
-                    <span class="price">₹220 / 250 g</span>
-                </div>
-            </div>
-
-            <div class="menu-card">
-                <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=600&q=75" alt="Freshly baked millet crackers">
-                <div class="menu-info">
-                    <span class="category">Cookies</span>
-                    <h3>Millet Crackers</h3>
-                    <p>A crunchy and delicious snack for your everyday cravings.</p>
-                    <span class="price">₹180 / 200 g</span>
-                </div>
-            </div>
-
-            <div class="menu-card">
-                <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=75" alt="Eggless chocolate brownies">
-                <div class="menu-info">
-                    <span class="category">Brownies</span>
-                    <h3>Eggless Brownies</h3>
-                    <p>Soft, fudgy chocolate brownies made for chocolate lovers.</p>
-                    <span class="price">₹360 / Box of 6</span>
-                </div>
-            </div>
-
-            <div class="menu-card">
-                <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=600&q=75" alt="Beautifully decorated cupcakes">
-                <div class="menu-info">
-                    <span class="category">Cupcakes</span>
-                    <h3>Rose Milk Cupcakes</h3>
-                    <p>Delicate rose-inspired treats with a delightful flavour.</p>
-                    <span class="price">₹320 / Box of 4</span>
-                </div>
-            </div>
-
-            <div class="menu-card">
-                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=75" alt="Freshly baked homemade bread">
-                <div class="menu-info">
-                    <span class="category">Healthy Bakes</span>
-                    <h3>Whole-Wheat Banana Bread</h3>
-                    <p>A comforting homemade loaf perfect for your tea-time.</p>
-                    <span class="price">₹280 / Loaf</span>
-                </div>
-            </div>
-
+            <p class="cart-note">Your cart is saved in this browser, even if you refresh the page.</p>
+            <p id="cartMessage" role="status" aria-live="polite"></p>
         </div>
 
     </div>
@@ -1228,45 +1332,363 @@ footer {
 </footer>
 
 <script>
+"use strict";
 
-// Set the earliest order date to today
+/* 1. PRODUCT DATA: all menu products are stored in this JavaScript array. */
+const menuItems = [
+    {
+        id: 1,
+        name: "Kesar Pista Cake",
+        category: "Cakes",
+        description: "A delightful cake inspired by the rich flavours of kesar and pista.",
+        price: 650,
+        priceLabel: "₹650 / 500 g",
+        image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=75",
+        alt: "Kesar pista celebration cake"
+    },
+    {
+        id: 2,
+        name: "Chocolate Truffle Cake",
+        category: "Cakes",
+        description: "Rich chocolate goodness with a smooth and creamy finish.",
+        price: 600,
+        priceLabel: "₹600 / 500 g",
+        image: "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=600&q=75",
+        alt: "Chocolate truffle cake"
+    },
+    {
+        id: 3,
+        name: "Custom Birthday Cake",
+        category: "Cakes",
+        description: "Beautifully personalised cakes for your special celebrations.",
+        price: 1200,
+        priceLabel: "From ₹1,200 / kg",
+        image: "https://images.unsplash.com/photo-1557925923-cd4648e211a0?auto=format&fit=crop&w=600&q=75",
+        alt: "Custom decorated birthday cake"
+    },
+    {
+        id: 4,
+        name: "Atta Jaggery Cookies",
+        category: "Cookies",
+        description: "Wholesome homemade cookies with the sweetness of jaggery.",
+        price: 220,
+        priceLabel: "₹220 / 250 g",
+        image: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=600&q=75",
+        alt: "Homemade atta jaggery cookies"
+    },
+    {
+        id: 5,
+        name: "Millet Crackers",
+        category: "Cookies",
+        description: "A crunchy and delicious snack for your everyday cravings.",
+        price: 180,
+        priceLabel: "₹180 / 200 g",
+        image: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=600&q=75",
+        alt: "Freshly baked millet crackers"
+    },
+    {
+        id: 6,
+        name: "Eggless Brownies",
+        category: "Brownies",
+        description: "Soft, fudgy chocolate brownies made for chocolate lovers.",
+        price: 360,
+        priceLabel: "₹360 / Box of 6",
+        image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=75",
+        alt: "Eggless chocolate brownies"
+    },
+    {
+        id: 7,
+        name: "Rose Milk Cupcakes",
+        category: "Cupcakes",
+        description: "Delicate rose-inspired treats with a delightful flavour.",
+        price: 320,
+        priceLabel: "₹320 / Box of 4",
+        image: "https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=600&q=75",
+        alt: "Beautifully decorated cupcakes"
+    },
+    {
+        id: 8,
+        name: "Whole-Wheat Banana Bread",
+        category: "Healthy Bakes",
+        description: "A comforting homemade loaf perfect for your tea-time.",
+        price: 280,
+        priceLabel: "₹280 / Loaf",
+        image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=75",
+        alt: "Freshly baked homemade bread"
+    }
+];
 
+/* 2. RENDER MENU CARDS FROM THE ARRAY. */
+const menuGrid = document.getElementById("menuGrid");
+
+function renderMenu(category = "All") {
+    const filteredItems = category === "All"
+        ? menuItems
+        : menuItems.filter(item => item.category === category);
+
+    menuGrid.innerHTML = filteredItems.map(item => `
+        <article class="menu-card">
+            <img src="${item.image}" alt="${item.alt}" loading="lazy">
+            <div class="menu-info">
+                <span class="category">${item.category}</span>
+                <h3>${item.name}</h3>
+                <p>${item.description}</p>
+                <span class="price">${item.priceLabel}</span>
+                <button class="add-cart-btn" type="button" data-add-id="${item.id}">
+                    Add to Cart · ₹${item.price.toLocaleString("en-IN")}
+                </button>
+            </div>
+        </article>
+    `).join("");
+}
+
+/* 3. CATEGORY FILTER BUTTON EVENTS. */
+document.getElementById("menuFilters").addEventListener("click", event => {
+    const button = event.target.closest("[data-category]");
+    if (!button) return;
+
+    document.querySelectorAll(".filter-btn").forEach(filterButton => {
+        filterButton.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    renderMenu(button.dataset.category);
+});
+
+/* 4. CART DATA AND LOCAL STORAGE. */
+const CART_STORAGE_KEY = "kesarBakesCart";
+let cart = [];
+
+try {
+    const savedCart = JSON.parse(localStorage.getItem(CART_STORAGE_KEY));
+    if (Array.isArray(savedCart)) {
+        cart = savedCart.filter(cartItem =>
+            menuItems.some(product => product.id === cartItem.id) &&
+            Number.isInteger(cartItem.quantity) &&
+            cartItem.quantity > 0
+        );
+    }
+} catch (error) {
+    cart = [];
+}
+
+function saveCart() {
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+}
+
+function addToCart(productId) {
+    const existingItem = cart.find(item => item.id === productId);
+
+    if (existingItem) {
+        existingItem.quantity += 1;
+    } else {
+        cart.push({ id: productId, quantity: 1 });
+    }
+
+    saveCart();
+    renderCart();
+    document.getElementById("cartMessage").textContent = "Added to your cart!";
+}
+
+function changeQuantity(productId, change) {
+    const cartItem = cart.find(item => item.id === productId);
+    if (!cartItem) return;
+
+    cartItem.quantity += change;
+
+    if (cartItem.quantity <= 0) {
+        cart = cart.filter(item => item.id !== productId);
+    }
+
+    saveCart();
+    renderCart();
+}
+
+function removeFromCart(productId) {
+    cart = cart.filter(item => item.id !== productId);
+    saveCart();
+    renderCart();
+}
+
+function renderCart() {
+    const cartItemsContainer = document.getElementById("cartItems");
+    const cartCount = document.getElementById("cartCount");
+    const cartTotal = document.getElementById("cartTotal");
+
+    const totalQuantity = cart.reduce((sum, item) => sum + item.quantity, 0);
+    const totalPrice = cart.reduce((sum, item) => {
+        const product = menuItems.find(menuItem => menuItem.id === item.id);
+        return sum + (product ? product.price * item.quantity : 0);
+    }, 0);
+
+    cartCount.textContent = `${totalQuantity} ${totalQuantity === 1 ? "item" : "items"}`;
+    cartTotal.textContent = `₹${totalPrice.toLocaleString("en-IN")}`;
+
+    if (cart.length === 0) {
+        cartItemsContainer.innerHTML =
+            '<p class="cart-empty">Your cart is empty. Add something delicious!</p>';
+        return;
+    }
+
+    cartItemsContainer.innerHTML = cart.map(cartItem => {
+        const product = menuItems.find(item => item.id === cartItem.id);
+        if (!product) return "";
+
+        return `
+            <div class="cart-item">
+                <div>
+                    <h4>${product.name}</h4>
+                    <small>₹${product.price.toLocaleString("en-IN")} each</small>
+                </div>
+                <div class="quantity-controls" aria-label="Quantity controls for ${product.name}">
+                    <button type="button" data-quantity-id="${product.id}" data-change="-1"
+                        aria-label="Decrease ${product.name} quantity">−</button>
+                    <span>${cartItem.quantity}</span>
+                    <button type="button" data-quantity-id="${product.id}" data-change="1"
+                        aria-label="Increase ${product.name} quantity">+</button>
+                </div>
+                <button class="remove-item" type="button" data-remove-id="${product.id}">
+                    Remove
+                </button>
+            </div>
+        `;
+    }).join("");
+}
+
+/* Handle add, quantity and remove actions using event delegation. */
+menuGrid.addEventListener("click", event => {
+    const button = event.target.closest("[data-add-id]");
+    if (button) addToCart(Number(button.dataset.addId));
+});
+
+document.getElementById("cartItems").addEventListener("click", event => {
+    const quantityButton = event.target.closest("[data-quantity-id]");
+    const removeButton = event.target.closest("[data-remove-id]");
+
+    if (quantityButton) {
+        changeQuantity(
+            Number(quantityButton.dataset.quantityId),
+            Number(quantityButton.dataset.change)
+        );
+    }
+
+    if (removeButton) {
+        removeFromCart(Number(removeButton.dataset.removeId));
+    }
+});
+
+document.getElementById("clearCartButton").addEventListener("click", () => {
+    cart = [];
+    saveCart();
+    renderCart();
+    document.getElementById("cartMessage").textContent = "Your cart has been cleared.";
+});
+
+/* 5. CONTINUE FROM CART TO THE ORDER ENQUIRY FORM. */
+document.getElementById("useCartButton").addEventListener("click", () => {
+    if (cart.length === 0) {
+        document.getElementById("cartMessage").textContent =
+            "Please add at least one item before continuing.";
+        return;
+    }
+
+    const orderDetails = cart.map(cartItem => {
+        const product = menuItems.find(item => item.id === cartItem.id);
+        return `${product.name} × ${cartItem.quantity}`;
+    }).join(", ");
+
+    const productSelect = document.getElementById("product");
+    productSelect.value = "Cart order";
+
+    document.getElementById("message").value =
+        `Cart order: ${orderDetails}. Please confirm availability and final pricing.`;
+
+    document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+});
+
+/* 6. FORM VALIDATION WITH JAVASCRIPT. */
 const dateInput = document.getElementById("date");
-
-const today = new Date();
-const localDate = new Date(
-    today.getTime() - today.getTimezoneOffset() * 60000
-).toISOString().split("T")[0];
-
-dateInput.min = localDate;
-
-
-// Basic form validation and feedback
-
 const orderForm = document.getElementById("orderForm");
+const formMessage = document.getElementById("formMessage");
 
-orderForm.addEventListener("submit", function(event) {
+function getLocalToday() {
+    const now = new Date();
+    const localDate = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+    return localDate.toISOString().split("T")[0];
+}
 
+dateInput.min = getLocalToday();
+
+/* Add the cart option to the existing product dropdown. */
+const cartOption = document.createElement("option");
+cartOption.value = "Cart order";
+cartOption.textContent = "Cart order (items from shopping cart)";
+document.getElementById("product").appendChild(cartOption);
+
+orderForm.addEventListener("submit", event => {
     event.preventDefault();
+    formMessage.textContent = "";
+    formMessage.className = "";
 
-    const message = document.getElementById("formMessage");
+    const customerName = document.getElementById("customerName").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const product = document.getElementById("product").value;
+    const deliveryDate = dateInput.value;
+    const orderMessage = document.getElementById("message").value.trim();
 
     if (!orderForm.checkValidity()) {
         orderForm.reportValidity();
         return;
     }
 
-    message.textContent =
-        "Thank you! Your enquiry details are ready.";
+    if (customerName.length < 2) {
+        formMessage.textContent = "Please enter a valid name (at least 2 characters).";
+        formMessage.className = "form-error";
+        return;
+    }
 
-    message.style.color = "#5C8D4F";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        formMessage.textContent = "Please enter a valid email address.";
+        formMessage.className = "form-error";
+        return;
+    }
+
+    if (!/^[6-9][0-9]{9}$/.test(phone)) {
+        formMessage.textContent = "Please enter a valid 10-digit Indian mobile number.";
+        formMessage.className = "form-error";
+        return;
+    }
+
+    if (!product) {
+        formMessage.textContent = "Please select a product.";
+        formMessage.className = "form-error";
+        return;
+    }
+
+    if (deliveryDate < getLocalToday()) {
+        formMessage.textContent = "Please choose today or a future delivery date.";
+        formMessage.className = "form-error";
+        return;
+    }
+
+    if (orderMessage.length < 5) {
+        formMessage.textContent = "Please provide a few more order details.";
+        formMessage.className = "form-error";
+        return;
+    }
+
+    formMessage.textContent =
+        "Thank you! Your enquiry has passed validation.";
+    formMessage.style.color = "#5C8D4F";
 
     orderForm.reset();
-
-    dateInput.min = localDate;
-
+    dateInput.min = getLocalToday();
 });
 
+/* Initial page rendering. */
+renderMenu();
+renderCart();
 </script>
 
 </body>
