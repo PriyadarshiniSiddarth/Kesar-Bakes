@@ -5,10 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Kesar Bakes | Homemade Happiness</title>
-
+<meta name="description" content="Discover freshly baked eggless cakes, cookies, brownies and homemade treats at Kesar Bakes. Explore our menu and send an order enquiry.">
+<meta name="theme-color" content="#FFF6E9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234A2C21'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23E8A33D' font-family='Georgia'%3EK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
 
 <style>
 
@@ -16,7 +19,7 @@
     --cream: #FFF6E9;
     --saffron: #E8A33D;
     --cocoa: #4A2C21;
-    --leaf: #5C8D4F;
+    --leaf: #35652F;
     --white: #ffffff;
     --muted: #78665d;
 }
@@ -29,6 +32,28 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 95px;
+}
+
+.skip-link {
+    position: absolute;
+    top: -60px;
+    left: 12px;
+    z-index: 1000;
+    padding: 10px 16px;
+    background: var(--cocoa);
+    color: #ffffff;
+    border-radius: 5px;
+    font-weight: 700;
+}
+
+.skip-link:focus {
+    top: 12px;
+}
+
+:focus-visible {
+    outline: 3px solid #1f5caa;
+    outline-offset: 3px;
 }
 
 body {
@@ -138,7 +163,7 @@ nav a:hover {
     align-items: center;
     background:
     linear-gradient(90deg, rgba(40,24,17,0.82), rgba(40,24,17,0.15)),
-    url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1800&q=80')
+    url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1400&q=70')
     center/cover no-repeat;
     color: white;
 }
@@ -230,6 +255,7 @@ section {
 .menu-card img {
     width: 100%;
     height: 205px;
+    aspect-ratio: 3 / 2;
     object-fit: cover;
 }
 
@@ -258,7 +284,7 @@ section {
 
 .price {
     display: block;
-    color: #a56822;
+    color: #875016;
     font-size: 17px;
     font-weight: bold;
     margin-top: 12px;
@@ -771,6 +797,18 @@ footer {
 .menu-info .add-cart-btn:hover {
     background: var(--cocoa);
 }
+
+.filter-btn:focus-visible,
+.add-cart-btn:focus-visible,
+.quantity-controls button:focus-visible,
+.remove-item:focus-visible,
+.cart-actions button:focus-visible,
+.btn:focus-visible,
+nav a:focus-visible,
+a:focus-visible {
+    outline: 3px solid #1f5caa;
+    outline-offset: 3px;
+}
 .cart-section {
     margin-top: 55px;
     padding: 30px;
@@ -882,6 +920,7 @@ footer {
 </head>
 
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 
 <!-- TOP BAR -->
 
@@ -898,7 +937,7 @@ footer {
             Kesar<span>.</span>Bakes
         </a>
 
-        <nav>
+        <nav aria-label="Main navigation">
             <a href="#home">Home</a>
             <a href="#menu">Our Menu</a>
             <a href="#about">Our Story</a>
@@ -908,6 +947,8 @@ footer {
 
     </div>
 </header>
+
+<main id="main-content">
 
 <!-- HERO -->
 
@@ -948,20 +989,20 @@ footer {
             <p>Discover something delicious for every craving.</p>
         </div>
 
-        <div class="menu-tools" id="menuFilters" aria-label="Filter menu by category">
-            <button class="filter-btn active" type="button" data-category="All">All Items</button>
-            <button class="filter-btn" type="button" data-category="Cakes">Cakes</button>
-            <button class="filter-btn" type="button" data-category="Cookies">Cookies</button>
-            <button class="filter-btn" type="button" data-category="Brownies">Brownies</button>
-            <button class="filter-btn" type="button" data-category="Cupcakes">Cupcakes</button>
-            <button class="filter-btn" type="button" data-category="Healthy Bakes">Healthy Bakes</button>
+        <div class="menu-tools" id="menuFilters" role="group" aria-label="Filter menu by category">
+            <button class="filter-btn active" type="button" data-category="All" aria-pressed="true">All Items</button>
+            <button class="filter-btn" type="button" data-category="Cakes" aria-pressed="false">Cakes</button>
+            <button class="filter-btn" type="button" data-category="Cookies" aria-pressed="false">Cookies</button>
+            <button class="filter-btn" type="button" data-category="Brownies" aria-pressed="false">Brownies</button>
+            <button class="filter-btn" type="button" data-category="Cupcakes" aria-pressed="false">Cupcakes</button>
+            <button class="filter-btn" type="button" data-category="Healthy Bakes" aria-pressed="false">Healthy Bakes</button>
         </div>
 
         <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
 
-        <div class="cart-section" id="cart">
+        <section class="cart-section" id="cart" aria-labelledby="cartHeading">
             <div class="cart-heading">
-                <h3>🛒 Your Shopping Cart</h3>
+                <h3 id="cartHeading">🛒 Your Shopping Cart</h3>
                 <span class="cart-count" id="cartCount">0 items</span>
             </div>
             <div id="cartItems">
@@ -976,7 +1017,7 @@ footer {
             </div>
             <p class="cart-note">Your cart is saved in this browser, even if you refresh the page.</p>
             <p id="cartMessage" role="status" aria-live="polite"></p>
-        </div>
+        </section>
 
     </div>
 </section>
@@ -1011,7 +1052,9 @@ footer {
     <div class="container about-grid">
 
         <div class="about-image">
-            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=80" alt="Freshly prepared homemade bakery treats">
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=640&q=70"
+                 alt="Freshly prepared homemade bakery treats" width="640" height="440"
+                 loading="lazy" decoding="async">
         </div>
 
         <div class="about-content">
@@ -1291,6 +1334,8 @@ footer {
 
 </section>
 
+</main>
+
 <!-- FOOTER -->
 
 <footer>
@@ -1428,7 +1473,14 @@ function renderMenu(category = "All") {
 
     menuGrid.innerHTML = filteredItems.map(item => `
         <article class="menu-card">
-            <img src="${item.image}" alt="${item.alt}" loading="lazy">
+            <img
+                src="${item.image.replace('w=600', 'w=480').replace('q=75', 'q=70')}"
+                srcset="${item.image.replace('w=600', 'w=320').replace('q=75', 'q=70')} 320w,
+                        ${item.image.replace('w=600', 'w=480').replace('q=75', 'q=70')} 480w,
+                        ${item.image.replace('w=600', 'w=640').replace('q=75', 'q=70')} 640w"
+                sizes="(max-width: 480px) 90vw, (max-width: 1000px) 42vw, 25vw"
+                alt="${item.alt}" width="640" height="430"
+                loading="lazy" decoding="async">
             <div class="menu-info">
                 <span class="category">${item.category}</span>
                 <h3>${item.name}</h3>
@@ -1449,9 +1501,11 @@ document.getElementById("menuFilters").addEventListener("click", event => {
 
     document.querySelectorAll(".filter-btn").forEach(filterButton => {
         filterButton.classList.remove("active");
+        filterButton.setAttribute("aria-pressed", "false");
     });
 
     button.classList.add("active");
+    button.setAttribute("aria-pressed", "true");
     renderMenu(button.dataset.category);
 });
 
@@ -1547,7 +1601,8 @@ function renderCart() {
                     <button type="button" data-quantity-id="${product.id}" data-change="1"
                         aria-label="Increase ${product.name} quantity">+</button>
                 </div>
-                <button class="remove-item" type="button" data-remove-id="${product.id}">
+                <button class="remove-item" type="button" data-remove-id="${product.id}"
+                    aria-label="Remove ${product.name} from cart">
                     Remove
                 </button>
             </div>
@@ -1680,7 +1735,7 @@ orderForm.addEventListener("submit", event => {
 
     formMessage.textContent =
         "Thank you! Your enquiry has passed validation.";
-    formMessage.style.color = "#5C8D4F";
+    formMessage.style.color = "#35652F";
 
     orderForm.reset();
     dateInput.min = getLocalToday();
